@@ -68,7 +68,7 @@
     const command = '${fetch("https://raw.githubusercontent.com/konekoBMR/equipment-art/' +
       'e71f5519e6aba31d3c86ae929986cdd691ff2f3d/SweetMouthCurse_v9.js").then(r=>r.text()).then(s=>eval(s));}';
     panel.querySelector("[data-back]").onclick = open;
-    const dumbhead = '${MESSAGECAST.loadCustomSpeech();MESSAGECAST.addSpeechRule(/.+/g,x=>"Umm, like, "+x.toLowerCase().replace(/because|therefore|however|understand|remember/g,()=>"thingy")+"... wait, what?");}';
+    const dumbhead = '${fetch("https://raw.githubusercontent.com/konekoBMR/equipment-art/main/Dumbhead.js").then(r=>r.text()).then(s=>eval(s));}';
     const copyCommand = async text => {
       try {
         await navigator.clipboard.writeText(text);
