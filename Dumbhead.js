@@ -125,6 +125,61 @@
     perfect: ["perf", "perfeeect"],
     anything: ["any thingy", "any of that stuff"],
   });
+  Object.assign(words, {
+    bag: ["stuff purse", "little baggie"],
+    money: ["shopping pennies", "sparkle cash"],
+    food: ["tummy stuff", "snackies"],
+    water: ["sippy water", "sip-sip juice"],
+    drink: ["sippy", "little drinkie"],
+    work: ["grown-up stuff", "workies"],
+    job: ["grown-up jobbie", "work thingy"],
+    room: ["little roomie", "indoor spot"],
+    house: ["home box", "housey"],
+    phone: ["glowy phone thing", "little beep box"],
+    book: ["word brick", "word sandwich"],
+    shoes: ["foot outfits", "shoe-shoes"],
+    clothes: ["outfit stuff", "body decorations"],
+    keys: ["door thingies", "jingly keys"],
+    bed: ["nap throne", "sleepy spot"],
+    sleep: ["go night-night", "do sleepy time"],
+    tired: ["all out of sparkle", "super snoozy"],
+    hungry: ["snack-needy", "tummy grumbly"],
+    thirsty: ["sip-needy", "all out of sippies"],
+    happy: ["all giggly", "sparkly inside"],
+    sad: ["all pouty", "a lil gloomy"],
+    angry: ["all grumpy-pouty", "sooo mad"],
+    scared: ["kinda eeky", "doing tiny panics"],
+    easy: ["baby easy", "easy-peasy"],
+    hard: ["too brainy", "big brain hard"],
+    small: ["teeny-tiny", "purse-sized"],
+    fast: ["zoomy", "super speedy"],
+    slow: ["snail-speed", "slooow"],
+    hot: ["toasty", "super warmies"],
+    cold: ["brrr-cold", "all chilly"],
+    cute: ["adorbs", "super-duper cute"],
+    pretty: ["prettypretty", "sooo pretty"],
+    buy: ["shop for", "do a lil buy-buy for"],
+    eat: ["nom on", "do a lil munch on"],
+    walk: ["do a lil walkie", "toddle"],
+    run: ["zoom", "go all zoom-zoom"],
+    talk: ["do a lil chitchat", "go chatty-chat"],
+    help: ["gimme a tiny hand", "do a little helping"],
+    look: ["take a lil peek", "lookie-look"],
+    hear: ["hear with my lil ears", "hear-hear"],
+    see: ["see with my eyeballs", "peek at"],
+    tell: ["spill", "say-say"],
+    guess: ["brain-guess", "take a lil guess"],
+    later: ["laterz", "after a bitty bit"],
+    now: ["right nowies", "like, right now"],
+    today: ["todayyy", "this very dayie"],
+    tomorrow: ["tomorrowies", "next-day me time"],
+    "i am tired": ["my sparkle battery is empty", "i'm running on one sleepy brain cell"],
+    "i'm tired": ["my sparkle battery is empty", "i'm basically a sleepy cupcake"],
+    "i'm hungry": ["my tummy wants snackies", "my stomach is throwing a lil tantrum"],
+    "i need help": ["i need a lil helping hand", "can somebody borrow me a brain cell"],
+    "i lost my keys": ["my jingly door thingies went missing", "the door thingies have vanished again"],
+    "i forgot my bag": ["i left my stuff purse behind", "my baggie and my brain stayed home"],
+  });
   const corrections = {
     "we need a better strategy": ["we need a better strate— okay, a better plan. with arrows", "we need a smarter plan thingy. maybe with a drawing"],
     "highly improbable": ["highly improba— probably not gonna happen", "like, suuuper unlikely. i said it fancy first"],
@@ -153,7 +208,7 @@
   const transform = line => {
     if (protectedSpeech.test(line) || /^\s*(?:yes|yep|yeah|ok|okay)[.!?]*\s*$/i.test(line)) return line;
     const size = line.trim().split(/\s+/).length;
-    const budget = size <= 5 ? 1 : Math.max(2, Math.ceil(size / 3));
+    const budget = size <= 4 ? 1 : Math.max(2, Math.ceil(size / 3));
     let count = 0;
     let corrected = false;
     let output = line.replace(/’/g, "'").replace(pattern, match => {
