@@ -125,6 +125,21 @@
     perfect: ["perf", "perfeeect"],
     anything: ["any thingy", "any of that stuff"],
   });
+  const corrections = {
+    "we need a better strategy": ["we need a better strate— okay, a better plan. with arrows", "we need a smarter plan thingy. maybe with a drawing"],
+    "highly improbable": ["highly improba— probably not gonna happen", "like, suuuper unlikely. i said it fancy first"],
+    "i calculated the risk": ["i calcu-lated the risk. i did the numbers", "i did the scary math to see how risky it is"],
+    "let me clarify": ["lemme clari-fy— i mean, say it in tiny words", "lemme say it again but without the brain gymnastics"],
+    "i reconsidered": ["i reconsi— okay, i changed my mind", "i thought about it twice and changed my mind"],
+    "that's contradictory": ["that's contra-dic— those two things don't match", "those two things are fighting each other in my brain"],
+    strategy: ["strate— a plan with arrows", "the fancy plan thingy"],
+    calculate: ["calcu-late— do the numbers", "do the scary math"],
+    clarify: ["clari-fy— say it in tiny words", "make it less brain-melty"],
+    prioritize: ["priori-tize— pick the first thing", "do the big-deal thing first"],
+    summarize: ["summa-rize— give the tiny version", "do the short-short version"],
+    hypothetically: ["hypo-theti— okay, pretend for a sec", "in pretend land"],
+    approximately: ["approxi— okay, around-ish", "somewhere around that number"],
+  };
   const recent = new Map();
   const pick = (options, key) => {
     const choices = options.length > 1 ? options.filter(value => value !== recent.get(key)) : options;
@@ -132,24 +147,36 @@
     recent.set(key, value);
     return value;
   };
-  const lookup = { ...words, ...hard };
+  const lookup = { ...words, ...hard, ...corrections };
   const pattern = new RegExp("\\b(?:" + Object.keys(lookup).sort((a, b) => b.length - a.length).join("|") + ")\\b", "gi");
   const protectedSpeech = /^\s*(?:[\/!]|\(\(|\[\[|OOC\b)|\b(?:no|nope|never|stop|pause|safeword|red light|yellow light|refuse|unsafe|boundary|leave me alone|do not|don['’]t|can't|can’t|cannot|won['’]t|wouldn['’]t|not okay)\b/i;
   const transform = line => {
     if (protectedSpeech.test(line) || /^\s*(?:yes|yep|yeah|ok|okay)[.!?]*\s*$/i.test(line)) return line;
+    const size = line.trim().split(/\s+/).length;
+    const budget = size <= 5 ? 1 : Math.max(2, Math.ceil(size / 3));
     let count = 0;
+    let corrected = false;
     let output = line.replace(/’/g, "'").replace(pattern, match => {
       const key = match.toLowerCase();
-      if (Math.random() >= (Object.hasOwn(hard, key) ? 0.9 : 0.8)) return match;
+      if (count >= budget) return match;
+      const isCorrection = Object.hasOwn(corrections, key);
+      if (isCorrection && corrected) return match;
+      if (size > 5 && Math.random() >= (isCorrection || Object.hasOwn(hard, key) ? 0.9 : 0.8)) return match;
       count++;
+      if (isCorrection) corrected = true;
       return pick(lookup[key], key);
     });
-    if (count < 2) {
+    if (count === 0) {
       output = output.replace(/\b[a-z]{4,}\b/gi, word => {
-        if (count >= 2 || !/[aeiou]/i.test(word)) return word;
+        if (count || !/[aeiou]/i.test(word)) return word;
         count++;
         return word.replace(/([aeiou])/i, "$1$1");
       });
+    }
+    if (size >= 15 && !corrected && Math.random() < 0.28) {
+      output = output.replace(/,\s+(?=(?:and|but|so)\b)/i, () =>
+        pick([", uh— my brain skipped a beat, ", ", hang on— train of thought, ", ", brain loading... okay, "], "detour")
+      );
     }
     if (Math.random() < 0.04) output = pick(["umm... ", "okie, sooo... ", "ohmigawd, "], "intro") + output;
     if (Math.random() < 0.03) output += pick([" ...brain buffering.", " ...i think?", " ...where was i?"], "outro");
