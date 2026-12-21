@@ -60,6 +60,7 @@
     panel.hidden = true;
     panel.innerHTML = '<header><h2>Speechs</h2><button type="button" data-back>Back</button></header>' +
       '<button type="button" data-filter aria-describedby="speech-status">BAD WORDS</button>' +
+      '<button type="button" data-dumbhead aria-describedby="speech-status">DUMBHEAD</button>' +
       '<p id="speech-status" role="status"></p>';
     root.append(panel);
     const button = panel.querySelector("[data-filter]");
@@ -67,14 +68,17 @@
     const command = '${fetch("https://raw.githubusercontent.com/konekoBMR/equipment-art/' +
       'e71f5519e6aba31d3c86ae929986cdd691ff2f3d/SweetMouthCurse_v9.js").then(r=>r.text()).then(s=>eval(s));}';
     panel.querySelector("[data-back]").onclick = open;
-    button.onclick = async () => {
+    const dumbhead = '${MESSAGECAST.loadCustomSpeech();MESSAGECAST.addSpeechRule(/.+/g,x=>"Umm, like, "+x.toLowerCase().replace(/because|therefore|however|understand|remember/g,()=>"thingy")+"... wait, what?");}';
+    const copyCommand = async text => {
       try {
-        await navigator.clipboard.writeText(command);
+        await navigator.clipboard.writeText(text);
         status.textContent = "Copied.";
       } catch {
         status.textContent = "Clipboard unavailable. Allow clipboard access and try again.";
       }
     };
+    button.onclick = () => copyCommand(command);
+    panel.querySelector("[data-dumbhead]").onclick = () => copyCommand(dumbhead);
     addTool({
       label: "Speechs",
       open: () => { panel.hidden = false; button.focus(); },
