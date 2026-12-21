@@ -63,13 +63,86 @@
     like: ["liiike", "kinda like"],
     wait: ["hang onnn", "one lil sec"],
   };
-  const pick = options => options[Math.floor(Math.random() * options.length)];
-  const pattern = new RegExp("\\b(?:" + Object.keys(words).sort((a,b)=>b.length-a.length).join("|") + ")\\b", "gi");
+  const hard = {
+    intelligent: ["intelli... intel... okay, really smart", "brainy as heck"],
+    intelligence: ["intelli... brain power", "smartypants energy"],
+    sophisticated: ["sophis... sophisti... fancy-schmancy", "super fancy"],
+    mathematics: ["mathe... mathematicky... number stuff", "scary number math"],
+    psychology: ["psych... psycholology... mind stuff", "brain science"],
+    philosophy: ["philo... filosoffy... thinky stuff", "super deep thoughts"],
+    complicated: ["compli... complicky... too hard", "all twisty in my head"],
+    responsibility: ["responsi... responsibibbity... grown-up stuff", "big grown-up jobs"],
+    concentration: ["concen... concentra... brain focus", "paying attention and stuff"],
+    communication: ["communi... commucation... talking", "chitty-chat"],
+    comprehension: ["compre... brain getting stuff", "getting the point and stuff"],
+    pronunciation: ["pronun... pronuncy... word sounds", "saying stuff right"],
+    vocabulary: ["voca... vocabulal... words", "a whole bunch of words"],
+    information: ["infor... informashun... brain stuff", "all those details"],
+    instructions: ["instru... instruckies... what to do", "the little steps"],
+    necessary: ["nece... necesserary... gotta have it", "super needed"],
+    unfortunately: ["unfor... unforchu... bad news", "sadly-wadly"],
+    approximately: ["approxi... appros... more or less", "around-ish"],
+    hypothetically: ["hypo... hypotheticky... what if", "in pretend land"],
+    extraordinary: ["extra... extraord... wowie", "extra-extra special"],
+    technology: ["techno... technolol... gizmos", "fancy gadget stuff"],
+    consequences: ["conse... consequin... the uh-ohs after", "what happens after"],
+    independent: ["inde... independy... all by myself", "doing it solo"],
+    professional: ["profess... professy... a pro", "a fancy expert"],
+    experiment: ["experi... experiminty... a test", "a science thingy"],
+    scientific: ["scien... scientiffy... sciencey", "for smart science people"],
+    relationship: ["relat... relashy... couple stuff", "being together and stuff"],
+    imagination: ["imagi... imaginashy... daydreams", "pretend stuff"],
+    educational: ["educa... educash... school stuff", "learny stuff"],
+    economics: ["econo... economicky... money math", "money stuff for grown-ups"],
+    opportunity: ["oppor... opportun... a chance", "a cute little chance"],
+    organization: ["organi... organizashy... a group", "a club thing"],
+    alternative: ["alter... alterny... another one", "the other choice"],
+    explanation: ["expla... explana... telling me why", "the why thingy"],
+    understand: ["under... understan... get it", "kinda get"],
+    impossible: ["impo... impossibibble... way too hard", "like, cannot happen"],
+    embarrassing: ["embar... embarr... oopsie", "mega awkward"],
+    interesting: ["inter... intresty... kinda cool", "ooh, tell me more"],
+  };
+  Object.assign(words, {
+    "i forgot the": ["the thingy i forgot is the", "i totally brain-dropped the"],
+    "i believe": ["i kinda think", "my one brain cell reckons"],
+    "i want to": ["i wanna", "i sooo wanna"],
+    "i need to": ["i gotta", "i guess i gotta"],
+    "i have to": ["i hafta", "i totally gotta"],
+    "i am going to": ["i'm gonna", "i'm sooo gonna"],
+    "i'm going to": ["i'm gonna", "i'm sooo gonna"],
+    "kind of": ["kinda", "sorta"],
+    "sort of": ["sorta", "kinda"],
+    "thank you": ["thankies", "awww thanks"],
+    "give me": ["gimme", "gimme gimme"],
+    "let me": ["lemme", "gimme a sec to"],
+    favorite: ["fave", "absolute fave"],
+    friend: ["bestie", "girlie"],
+    answer: ["answer thingy", "the brain answer"],
+    question: ["questiony thing", "little question"],
+    confused: ["confuzzled", "a lil lost"],
+    amazing: ["amazeballs", "amaziiing"],
+    perfect: ["perf", "perfeeect"],
+    anything: ["any thingy", "any of that stuff"],
+  });
+  const recent = new Map();
+  const pick = (options, key) => {
+    const choices = options.length > 1 ? options.filter(value => value !== recent.get(key)) : options;
+    const value = choices[Math.floor(Math.random() * choices.length)];
+    recent.set(key, value);
+    return value;
+  };
+  const lookup = { ...words, ...hard };
+  const pattern = new RegExp("\\b(?:" + Object.keys(lookup).sort((a, b) => b.length - a.length).join("|") + ")\\b", "gi");
+  const protectedSpeech = /^\s*(?:[\/!]|\(\(|\[\[|OOC\b)|\b(?:no|nope|never|stop|pause|safeword|red light|yellow light|refuse|unsafe|boundary|leave me alone|do not|don['’]t|can't|can’t|cannot|won['’]t|wouldn['’]t|not okay)\b/i;
   const transform = line => {
+    if (protectedSpeech.test(line) || /^\s*(?:yes|yep|yeah|ok|okay)[.!?]*\s*$/i.test(line)) return line;
     let count = 0;
     let output = line.replace(/’/g, "'").replace(pattern, match => {
+      const key = match.toLowerCase();
+      if (Math.random() >= (Object.hasOwn(hard, key) ? 0.9 : 0.8)) return match;
       count++;
-      return pick(words[match.toLowerCase()]);
+      return pick(lookup[key], key);
     });
     if (count < 2) {
       output = output.replace(/\b[a-z]{4,}\b/gi, word => {
@@ -78,8 +151,8 @@
         return word.replace(/([aeiou])/i, "$1$1");
       });
     }
-    if (Math.random() < 0.06) output = pick(["umm... ", "okie, sooo... "]) + output;
-    if (Math.random() < 0.05) output += pick([" ...does that make sense?", " ...i think?"]);
+    if (Math.random() < 0.04) output = pick(["umm... ", "okie, sooo... ", "ohmigawd, "], "intro") + output;
+    if (Math.random() < 0.03) output += pick([" ...brain buffering.", " ...i think?", " ...where was i?"], "outro");
     return output;
   };
   mc.loadCustomSpeech();
