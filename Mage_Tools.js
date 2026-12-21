@@ -55,7 +55,45 @@
     launch.focus();
   });
   const shared = {};
+  const addSpeechTool = () => {
+    const panel = document.createElement("section");
+    panel.hidden = true;
+    panel.innerHTML = '<header><h2>Speechs</h2><button type="button" data-back>Back</button></header>' +
+      '<button type="button" data-filter aria-describedby="speech-status">BAD WORDS</button>' +
+      '<p id="speech-status" role="status"></p>';
+    root.append(panel);
+    const button = panel.querySelector("[data-filter]");
+    const status = panel.querySelector("[role=status]");
+    panel.querySelector("[data-back]").onclick = open;
+    button.onclick = async () => {
+      button.disabled = true;
+      status.textContent = "";
+      try {
+        if (typeof MESSAGECAST === "undefined" || typeof MESSAGECAST.addMultipleRules !== "function") {
+          throw new Error("Load MessageCast first.");
+        }
+        status.textContent = "Loading Sweet Mouth v9...";
+        const url = "https://raw.githubusercontent.com/konekoBMR/equipment-art/" +
+          "e71f5519e6aba31d3c86ae929986cdd691ff2f3d/SweetMouthCurse_v9.js";
+        const response = await fetch(url);
+        if (!response.ok) throw new Error("Could not load Sweet Mouth v9. Try again.");
+        const code = await response.text();
+        (0, eval)(code);
+        status.textContent = "BAD WORDS active in Say.";
+      } catch (error) {
+        status.textContent = error.message || "Could not activate BAD WORDS.";
+      } finally {
+        button.disabled = false;
+      }
+    };
+    addTool({
+      label: "Speechs",
+      open: () => { panel.hidden = false; button.focus(); },
+      close: () => { panel.hidden = true; }
+    });
+  };
   const mount = () => {
+    addSpeechTool();
     document.body.append(host);
     window.bmrMageTools = { open, ...shared };
     open();
