@@ -60,27 +60,19 @@
     panel.hidden = true;
     panel.innerHTML = '<header><h2>Speechs</h2><button type="button" data-back>Back</button></header>' +
       '<button type="button" data-filter aria-describedby="speech-status">BAD WORDS</button>' +
-      '<div data-draft hidden><label for="speech-command">Sweet Mouth v9 command</label>' +
-      '<textarea id="speech-command" rows="3" readonly></textarea></div>' +
       '<p id="speech-status" role="status"></p>';
     root.append(panel);
     const button = panel.querySelector("[data-filter]");
     const status = panel.querySelector("[role=status]");
-    const draft = panel.querySelector("[data-draft]");
-    const field = panel.querySelector("textarea");
     const command = '${fetch("https://raw.githubusercontent.com/konekoBMR/equipment-art/' +
       'e71f5519e6aba31d3c86ae929986cdd691ff2f3d/SweetMouthCurse_v9.js").then(r=>r.text()).then(s=>eval(s));}';
     panel.querySelector("[data-back]").onclick = open;
     button.onclick = async () => {
-      field.value = command;
-      draft.hidden = false;
       try {
         await navigator.clipboard.writeText(command);
-        status.textContent = "Copied. Paste into Say for yourself, or share by DM with a partner who agrees.";
+        status.textContent = "Copied.";
       } catch {
-        field.focus();
-        field.select();
-        status.textContent = "Press Ctrl+C to copy the selected command.";
+        status.textContent = "Clipboard unavailable. Allow clipboard access and try again.";
       }
     };
     addTool({
