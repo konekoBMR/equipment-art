@@ -229,13 +229,338 @@
     important: ["a big deal", "super important"],
     "i need help": ["i need a lil help", "can someone help me out real quick"],
   };
-  const lookup = { ...words, ...hard, ...corrections, ...conversational };
+  const everyday = {
+  "hello": [
+    "hiii"
+  ],
+  "hey": [
+    "heyyy bestie",
+    "oh hiii"
+  ],
+  "bye": [
+    "byeee"
+  ],
+  "you": [
+    "ya",
+    "youuu"
+  ],
+  "your": [
+    "yer"
+  ],
+  "my": [
+    "myyy"
+  ],
+  "this": [
+    "thiiis"
+  ],
+  "that": [
+    "thaaat"
+  ],
+  "there": [
+    "thereee"
+  ],
+  "here": [
+    "hereee"
+  ],
+  "they": [
+    "theyyy"
+  ],
+  "them": [
+    "'em"
+  ],
+  "those": [
+    "thooose"
+  ],
+  "these": [
+    "theeese"
+  ],
+  "soon": [
+    "soonish"
+  ],
+  "again": [
+    "againnn"
+  ],
+  "already": [
+    "alreadyyy"
+  ],
+  "still": [
+    "stillll"
+  ],
+  "always": [
+    "like always"
+  ],
+  "even": [
+    "eeeven"
+  ],
+  "maybe": [
+    "maybeee"
+  ],
+  "almost": [
+    "almosttt"
+  ],
+  "too": [
+    "toooo"
+  ],
+  "much": [
+    "muchhh"
+  ],
+  "more": [
+    "moreee"
+  ],
+  "enough": [
+    "enoughhh"
+  ],
+  "better": [
+    "way better"
+  ],
+  "great": [
+    "amaaazing"
+  ],
+  "fine": [
+    "fiiine"
+  ],
+  "nice": [
+    "so niceee",
+    "super cute"
+  ],
+  "fun": [
+    "fun-fun"
+  ],
+  "cool": [
+    "coool"
+  ],
+  "weird": [
+    "super weird"
+  ],
+  "new": [
+    "brand-newww"
+  ],
+  "old": [
+    "old-old"
+  ],
+  "late": [
+    "lateee"
+  ],
+  "early": [
+    "earlyyy"
+  ],
+  "ready": [
+    "all readyyy"
+  ],
+  "busy": [
+    "busy-busy"
+  ],
+  "free": [
+    "freeee"
+  ],
+  "clean": [
+    "all clean"
+  ],
+  "dirty": [
+    "all yucky"
+  ],
+  "soft": [
+    "sooo soft"
+  ],
+  "loud": [
+    "loud-loud"
+  ],
+  "quiet": [
+    "super quiet"
+  ],
+  "warm": [
+    "toasty"
+  ],
+  "shirt": [
+    "lil top"
+  ],
+  "pants": [
+    "leg outfits"
+  ],
+  "dress": [
+    "dressie"
+  ],
+  "hair": [
+    "head fluff"
+  ],
+  "makeup": [
+    "face sparkles"
+  ],
+  "mirror": [
+    "lookie glass"
+  ],
+  "car": [
+    "little vroom box"
+  ],
+  "bus": [
+    "big ride"
+  ],
+  "door": [
+    "doorie"
+  ],
+  "window": [
+    "glass thingy"
+  ],
+  "table": [
+    "table thingy",
+    "flat-top thing"
+  ],
+  "chair": [
+    "sit spot"
+  ],
+  "cup": [
+    "sippy cup"
+  ],
+  "shop": [
+    "shop-shop"
+  ],
+  "store": [
+    "shopping spot"
+  ],
+  "snack": [
+    "snackie"
+  ],
+  "dinner": [
+    "dindin"
+  ],
+  "lunch": [
+    "lunchies"
+  ],
+  "breakfast": [
+    "brekkie"
+  ],
+  "head": [
+    "noggin"
+  ],
+  "face": [
+    "facey"
+  ],
+  "hands": [
+    "handies"
+  ],
+  "feet": [
+    "feetsies"
+  ],
+  "brain": [
+    "lil brain cell"
+  ],
+  "idea": [
+    "thought bubble"
+  ],
+  "question": [
+    "asky thing"
+  ],
+  "answer": [
+    "brain answer"
+  ],
+  "game": [
+    "lil game"
+  ],
+  "movie": [
+    "movieee"
+  ],
+  "song": [
+    "songie"
+  ],
+  "music": [
+    "tunes"
+  ],
+  "party": [
+    "partyyy"
+  ],
+  "picture": [
+    "piccy"
+  ],
+  "photo": [
+    "lil pic"
+  ],
+  "check": [
+    "look over"
+  ],
+  "find": [
+    "go finddd"
+  ],
+  "bring": [
+    "grab and bring"
+  ],
+  "take": [
+    "takeee"
+  ],
+  "leave": [
+    "head out"
+  ],
+  "start": [
+    "get goin'"
+  ],
+  "finish": [
+    "finish uppp"
+  ],
+  "open": [
+    "pop open"
+  ],
+  "close": [
+    "close uppp"
+  ],
+  "pick": [
+    "pick out"
+  ],
+  "send": [
+    "send overrr"
+  ],
+  "read": [
+    "read through"
+  ],
+  "write": [
+    "write downnn"
+  ],
+  "say": [
+    "sayyy"
+  ],
+  "back": [
+    "backkk"
+  ],
+  "done": [
+    "all doneee"
+  ],
+  "forgot": [
+    "totally forgot"
+  ],
+  "found": [
+    "founddd",
+    "totally found"
+  ],
+  "need": [
+    "needdd"
+  ],
+  "want": [
+    "wanttt"
+  ],
+  "love": [
+    "looove"
+  ],
+  "thanks": [
+    "thankies"
+  ],
+  "phone": [
+    "little beep box",
+    "glowy phone thing"
+  ],
+  "bag": [
+    "stuff purse",
+    "little baggie"
+  ],
+  "good": [
+    "super cute",
+    "really good"
+  ]
+};
+  const lookup = { ...words, ...everyday, ...hard, ...corrections, ...conversational };
   const pattern = new RegExp("\\b(?:" + Object.keys(lookup).sort((a, b) => b.length - a.length).join("|") + ")\\b", "gi");
   const protectedSpeech = /^\s*(?:[\/!]|\(\(|\[\[|OOC\b)|\b(?:no|nope|never|stop|pause|safeword|red light|yellow light|refuse|unsafe|boundary|leave me alone|do not|don['’]t|can't|can’t|cannot|won['’]t|wouldn['’]t|not okay)\b/i;
   const transform = line => {
     if (/(?:https?:\/\/|www\.|[\w.+-]+@[\w.-]+\.[a-z]{2,}|[@#][\w-]|\x60|\b[a-z]+n['’]t\b)/i.test(line) || protectedSpeech.test(line) || /^\s*(?:yes|yep|yeah|ok|okay)[.!?]*\s*$/i.test(line)) return line;
     const size = line.trim().split(/\s+/).length;
-    const budget = size <= 4 ? 1 : Math.min(7, Math.ceil(size / 2));
+    const budget = size <= 3 ? size : Math.ceil(size * 0.9);
     let count = 0;
     let corrected = false;
     let output = line.replace(/’/g, "'").replace(pattern, match => {
@@ -243,15 +568,16 @@
       if (count >= budget) return match;
       const isCorrection = Object.hasOwn(corrections, key);
       if (isCorrection && corrected) return match;
-      if (size > 5 && Math.random() >= (isCorrection || Object.hasOwn(hard, key) ? 0.9 : 0.8)) return match;
       count++;
       if (isCorrection) corrected = true;
       const replacement = pick(lookup[key], key);
       return /^[A-Z]/.test(match) ? replacement.replace(/^[a-z]/, c => c.toUpperCase()) : replacement;
     });
-    if (count < budget && (!count || Math.random() < 0.42)) {
+    if (count < budget) {
       let clipped = false;
-      output = output.replace(/\b(?:going|coming|doing|looking|waiting|trying|getting|talking|walking|working|thinking)\b/i, word => {
+      output = output.replace(/\b(?:going|coming|doing|looking|waiting|trying|getting|talking|walking|working|thinking)\b/gi, word => {
+        if (count >= budget) return word;
+        count++;
         clipped = true;
         return word.slice(0, -1) + "'";
       });
