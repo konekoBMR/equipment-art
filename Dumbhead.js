@@ -202,13 +202,40 @@
     recent.set(key, value);
     return value;
   };
-  const lookup = { ...words, ...hard, ...corrections };
+  const conversational = {
+    "can you help me": ["can ya gimme a hand bestie", "could you help lil old me"],
+    "what are you doing": ["whatcha up tooo", "what are ya doin' over there"],
+    "where are we going": ["where are we even headed", "ooh, where we goin'"],
+    "what should we do": ["okayyy, what's the move", "what do we dooo now"],
+    "i'll be right back": ["brb, gimme a sec", "i'll be back in a lil bit"],
+    "i'll see you later": ["see ya laterrr", "catch you later, bestie"],
+    "i'm looking for": ["i'm tryna find", "i'm hunting for"],
+    "i need a minute": ["gimme a tiny sec", "i need one lil minute"],
+    "i found it": ["ooh, found it", "omg there it is"],
+    "i love it": ["okayyy i'm obsessed", "i absolutely looove it"],
+    "look at this": ["omg look at this", "lookie over here"],
+    "that's a good idea": ["wait, that's actually genius", "okayyy, cute idea"],
+    "it's up to you": ["you pick, bestie", "you get to choose"],
+    "do you want to": ["do ya wanna", "wanna"],
+    "are you going to": ["are ya gonna", "you gonna"],
+    "going to": ["gonna", "so gonna"],
+    "want to": ["wanna", "kinda wanna"],
+    "have to": ["hafta", "gotta"],
+    "let's go": ["let's gooo", "c'mon, we're going"],
+    "right now": ["right nowww", "like, right this second"],
+    "a little bit": ["a teeny bit", "a lil bit"],
+    "all right": ["alrighty", "okie dokie"],
+    definitely: ["totally", "for suuuure"],
+    important: ["a big deal", "super important"],
+    "i need help": ["i need a lil help", "can someone help me out real quick"],
+  };
+  const lookup = { ...words, ...hard, ...corrections, ...conversational };
   const pattern = new RegExp("\\b(?:" + Object.keys(lookup).sort((a, b) => b.length - a.length).join("|") + ")\\b", "gi");
   const protectedSpeech = /^\s*(?:[\/!]|\(\(|\[\[|OOC\b)|\b(?:no|nope|never|stop|pause|safeword|red light|yellow light|refuse|unsafe|boundary|leave me alone|do not|don['’]t|can't|can’t|cannot|won['’]t|wouldn['’]t|not okay)\b/i;
   const transform = line => {
-    if (protectedSpeech.test(line) || /^\s*(?:yes|yep|yeah|ok|okay)[.!?]*\s*$/i.test(line)) return line;
+    if (/(?:https?:\/\/|www\.|[\w.+-]+@[\w.-]+\.[a-z]{2,}|[@#][\w-]|\x60|\b[a-z]+n['’]t\b)/i.test(line) || protectedSpeech.test(line) || /^\s*(?:yes|yep|yeah|ok|okay)[.!?]*\s*$/i.test(line)) return line;
     const size = line.trim().split(/\s+/).length;
-    const budget = size <= 4 ? 1 : Math.max(2, Math.ceil(size / 3));
+    const budget = size <= 4 ? 1 : Math.min(7, Math.ceil(size / 2));
     let count = 0;
     let corrected = false;
     let output = line.replace(/’/g, "'").replace(pattern, match => {
@@ -219,14 +246,18 @@
       if (size > 5 && Math.random() >= (isCorrection || Object.hasOwn(hard, key) ? 0.9 : 0.8)) return match;
       count++;
       if (isCorrection) corrected = true;
-      return pick(lookup[key], key);
+      const replacement = pick(lookup[key], key);
+      return /^[A-Z]/.test(match) ? replacement.replace(/^[a-z]/, c => c.toUpperCase()) : replacement;
     });
-    if (count === 0) {
-      output = output.replace(/\b[a-z]{4,}\b/gi, word => {
-        if (count || !/[aeiou]/i.test(word)) return word;
-        count++;
-        return word.replace(/([aeiou])/i, "$1$1");
+    if (count < budget && (!count || Math.random() < 0.42)) {
+      let clipped = false;
+      output = output.replace(/\b(?:going|coming|doing|looking|waiting|trying|getting|talking|walking|working|thinking)\b/i, word => {
+        clipped = true;
+        return word.slice(0, -1) + "'";
       });
+      if (!clipped && !count) output = output.replace(/\b(?:hey|hi|bye|wow|so|cute|please|really|okay|cool|love|nice|sure)\b/i, word =>
+        word.replace(/([aeiou])(?!.*[aeiou])/i, "$1$1$1")
+      );
     }
     if (size >= 15 && !corrected && Math.random() < 0.28) {
       output = output.replace(/,\s+(?=(?:and|but|so)\b)/i, () =>
