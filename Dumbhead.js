@@ -554,20 +554,494 @@
     "really good"
   ]
 };
-  const lookup = { ...words, ...everyday, ...hard, ...corrections, ...conversational };
-  const pattern = new RegExp("\\b(?:" + Object.keys(lookup).sort((a, b) => b.length - a.length).join("|") + ")\\b", "gi");
+  const amplified = {
+  "i am": [
+    "I'm like",
+    "I'm sooo"
+  ],
+  "we are": [
+    "we're like",
+    "we're sooo"
+  ],
+  "would you": [
+    "would ya",
+    "could ya maybe"
+  ],
+  "could you": [
+    "could ya",
+    "can ya maybe"
+  ],
+  "do you have": [
+    "d'ya have",
+    "you got"
+  ],
+  "are you sure": [
+    "are ya suuure",
+    "like, for real"
+  ],
+  "i'll get": [
+    "i'll go get",
+    "i'm gonna grab"
+  ],
+  "i got it": [
+    "i got ittt",
+    "my lil brain got it"
+  ],
+  "i'm ready": [
+    "i'm all readyyy",
+    "look at me, all ready"
+  ],
+  "i'm on my way": [
+    "i'm comin' overrr",
+    "on my wayyy"
+  ],
+  "i have a question": [
+    "i have a lil questiony thing",
+    "can i ask a thingy"
+  ],
+  "what is that": [
+    "what's thaaat",
+    "what's that lil thingy"
+  ],
+  "how does it work": [
+    "how does the thingy work",
+    "how do ya make it do stuff"
+  ],
+  "let me see": [
+    "lemme lookie",
+    "gimme a lil peek"
+  ],
+  "give it to me": [
+    "gimme gimme",
+    "hand it overrr"
+  ],
+  "we can": [
+    "we can totally",
+    "we can sooo"
+  ],
+  "on the table": [
+    "on the flat table thingy",
+    "on the tableee"
+  ],
+  "at home": [
+    "at my lil place",
+    "at homeee"
+  ],
+  "somewhere": [
+    "somewhere-ish",
+    "some placey"
+  ],
+  "outside": [
+    "outdoorsies",
+    "out thereee"
+  ],
+  "inside": [
+    "indoorsies",
+    "in thereee"
+  ],
+  "together": [
+    "all together-y",
+    "with each other and stuff"
+  ],
+  "alone": [
+    "all by myself",
+    "solo-solo"
+  ],
+  "everyone": [
+    "everybodyyy",
+    "all the peeps"
+  ],
+  "someone": [
+    "somebodyyy",
+    "some person"
+  ],
+  "people": [
+    "peeps",
+    "people and stuff"
+  ],
+  "person": [
+    "lil human",
+    "person thingy"
+  ],
+  "name": [
+    "namie",
+    "name thingy"
+  ],
+  "number": [
+    "number thingy",
+    "digit thing"
+  ],
+  "time": [
+    "timey-time",
+    "clock stuff"
+  ],
+  "minute": [
+    "lil minnie",
+    "minutey"
+  ],
+  "hours": [
+    "clock hours",
+    "hoursss"
+  ],
+  "week": [
+    "whole weekie",
+    "weekkk"
+  ],
+  "morning": [
+    "mornin'",
+    "sleepy morning time"
+  ],
+  "night": [
+    "nighty time",
+    "nighttt"
+  ],
+  "school": [
+    "learny place",
+    "schoolie"
+  ],
+  "office": [
+    "worky room",
+    "office thingy"
+  ],
+  "park": [
+    "outside hangout",
+    "parkie"
+  ],
+  "street": [
+    "road thingy",
+    "streetie"
+  ],
+  "road": [
+    "car path",
+    "roadie"
+  ],
+  "bathroom": [
+    "potty room",
+    "bathroomie"
+  ],
+  "kitchen": [
+    "snacky room",
+    "food room"
+  ],
+  "floor": [
+    "walky surface",
+    "floorie"
+  ],
+  "wall": [
+    "standy wall thing",
+    "wallie"
+  ],
+  "light": [
+    "glowy thing",
+    "lightie"
+  ],
+  "sound": [
+    "noisey thing",
+    "soundie"
+  ],
+  "noise": [
+    "noisy stuff",
+    "noiseee"
+  ],
+  "voice": [
+    "talky voice",
+    "voicey"
+  ],
+  "text": [
+    "textie",
+    "phone words"
+  ],
+  "message": [
+    "message thingy",
+    "lil textie"
+  ],
+  "word": [
+    "wordie",
+    "tiny word thing"
+  ],
+  "words": [
+    "wordies",
+    "talky bits"
+  ],
+  "story": [
+    "storytime thing",
+    "storyyy"
+  ],
+  "secret": [
+    "shushy gossip",
+    "lil secret"
+  ],
+  "gift": [
+    "prezzie",
+    "giftie"
+  ],
+  "cake": [
+    "cakie",
+    "cake-cake"
+  ],
+  "coffee": [
+    "coffie",
+    "wake-up sippy"
+  ],
+  "tea": [
+    "tea-tea",
+    "warm sippy"
+  ],
+  "bottle": [
+    "sippy bottle",
+    "bottle thingy"
+  ],
+  "plate": [
+    "food circle",
+    "platey"
+  ],
+  "fork": [
+    "stabby food thing",
+    "forkie"
+  ],
+  "spoon": [
+    "scoop thingy",
+    "spoonie"
+  ],
+  "coat": [
+    "wearable blankie",
+    "coat thingy"
+  ],
+  "hat": [
+    "head outfit",
+    "hatty"
+  ],
+  "glasses": [
+    "lookie glasses",
+    "face windows"
+  ],
+  "watch": [
+    "wrist clockie",
+    "watchie"
+  ],
+  "clock": [
+    "time box",
+    "clockie"
+  ],
+  "ring": [
+    "finger bling",
+    "ringie"
+  ],
+  "wallet": [
+    "money pouch",
+    "cash pocket thing"
+  ],
+  "ticket": [
+    "little pass thingy",
+    "ticketie"
+  ],
+  "paper": [
+    "flat word stuff",
+    "paperie"
+  ],
+  "pen": [
+    "writey stick",
+    "ink thingy"
+  ],
+  "box": [
+    "boxie",
+    "little square thing"
+  ],
+  "list": [
+    "listie",
+    "stuff on paper"
+  ],
+  "stuff": [
+    "stuffies",
+    "all the thingies"
+  ],
+  "things": [
+    "thingies",
+    "bits and bobs"
+  ],
+  "thing": [
+    "thingy",
+    "doohickey"
+  ],
+  "stuffed": [
+    "all full up",
+    "totally stuffed"
+  ],
+  "full": [
+    "all fullll",
+    "full-full"
+  ],
+  "empty": [
+    "all emptyyy",
+    "empty-empty"
+  ],
+  "strong": [
+    "super stronggg",
+    "strongie"
+  ],
+  "weak": [
+    "all wimpy",
+    "weakie"
+  ],
+  "smart": [
+    "brainy-brainy",
+    "smartypants"
+  ],
+  "silly": [
+    "silly-willy",
+    "sillyyy"
+  ],
+  "wrong": [
+    "all mixed up",
+    "wrongie"
+  ],
+  "right": [
+    "rightie",
+    "right-right"
+  ],
+  "same": [
+    "same-same",
+    "matchy"
+  ],
+  "different": [
+    "different-y",
+    "not matchy"
+  ],
+  "fridge": [
+    "snack locker",
+    "cold snack box"
+  ],
+  "computer": [
+    "clicky screen thing",
+    "computer thingy"
+  ],
+  "screen": [
+    "glowy rectangle",
+    "lookie screen"
+  ],
+  "button": [
+    "pushy thing",
+    "buttonie"
+  ],
+  "click": [
+    "clickie",
+    "give it a lil click"
+  ],
+  "press": [
+    "pushie",
+    "give it a lil push"
+  ],
+  "turn": [
+    "turnie",
+    "give it a lil turn"
+  ],
+  "move": [
+    "scooch",
+    "go moveee"
+  ],
+  "stay": [
+    "stayyy",
+    "hang right here"
+  ],
+  "come": [
+    "come on overrr",
+    "come-eere"
+  ],
+  "go": [
+    "gooo",
+    "head over"
+  ],
+  "get": [
+    "gettt",
+    "grab"
+  ],
+  "put": [
+    "puttt",
+    "plop"
+  ],
+  "keep": [
+    "keepie",
+    "hang onto"
+  ],
+  "look at": [
+    "lookie at",
+    "take a lil peek at"
+  ],
+  "listen": [
+    "listen up bestie",
+    "use yer ears"
+  ],
+  "speak": [
+    "talkie",
+    "use yer words"
+  ],
+  "wait here": [
+    "hang hereee",
+    "stay right hereee"
+  ],
+  "sit down": [
+    "take a lil seat",
+    "sit-sit"
+  ],
+  "stand up": [
+    "up ya go",
+    "standie up"
+  ],
+  "turn on": [
+    "switch onnn",
+    "switch on"
+  ],
+  "turn off": [
+    "switch offie",
+    "switch off"
+  ],
+  "woke up": [
+    "got all awakey",
+    "woke uppp"
+  ],
+  "wake up": [
+    "get awakey",
+    "wakey wakey"
+  ],
+  "going home": [
+    "goin' homeee",
+    "headin' to my lil place"
+  ],
+  "all done": [
+    "done-done",
+    "all doneee"
+  ],
+  "see you soon": [
+    "see ya soooon",
+    "catch ya in a bit"
+  ],
+  "thank you so much": [
+    "thankies sooo much",
+    "omg thank youuu"
+  ],
+  "that's so funny": [
+    "omg that's funnyyy",
+    "that made me giggly"
+  ],
+  "really good": [
+    "sooo good",
+    "like actually amazing"
+  ]
+};
+  const lookup = { ...words, ...everyday, ...hard, ...corrections, ...conversational, ...amplified };
+  const pattern = new RegExp("\\b(?:" + Object.keys(lookup).sort((a, b) => b.length - a.length).map(key => key.replace(/\x27/g, "[\x27’]")).join("|") + ")\\b", "gi");
   const protectedSpeech = /^\s*(?:[\/!]|\(\(|\[\[|OOC\b)|\b(?:no|nope|never|stop|pause|safeword|red light|yellow light|refuse|unsafe|boundary|leave me alone|do not|don['’]t|can't|can’t|cannot|won['’]t|wouldn['’]t|not okay)\b/i;
   const transform = line => {
     if (/(?:https?:\/\/|www\.|[\w.+-]+@[\w.-]+\.[a-z]{2,}|[@#][\w-]|\x60|\b[a-z]+n['’]t\b)/i.test(line) || protectedSpeech.test(line) || /^\s*(?:yes|yep|yeah|ok|okay)[.!?]*\s*$/i.test(line)) return line;
     const size = line.trim().split(/\s+/).length;
-    const budget = size <= 3 ? size : Math.ceil(size * 0.9);
+    const budget = size;
     let count = 0;
     let corrected = false;
-    let output = line.replace(/’/g, "'").replace(pattern, match => {
-      const key = match.toLowerCase();
+    let output = line.replace(pattern, match => {
+      const key = match.toLowerCase().replace(/’/g, "'");
       if (count >= budget) return match;
       const isCorrection = Object.hasOwn(corrections, key);
-      if (isCorrection && corrected) return match;
+      if (isCorrection && corrected && !Object.hasOwn(amplified, key)) return match;
       count++;
       if (isCorrection) corrected = true;
       const replacement = pick(lookup[key], key);
