@@ -1028,16 +1028,380 @@
     "like actually amazing"
   ]
 };
-  const lookup = { ...words, ...everyday, ...hard, ...corrections, ...conversational, ...amplified };
+  const valley = {
+  "i'm trying to find": [
+    "i'm like, looking everywhere for",
+    "i'm doing a lil hunt for"
+  ],
+  "i forgot where i put": [
+    "i totally blanked on where i put",
+    "my brain dropped the location of"
+  ],
+  "have you seen": [
+    "have ya seen",
+    "okay, where did ya last see"
+  ],
+  "where did i put": [
+    "where did my lil brain put",
+    "okay, where did i leave"
+  ],
+  "i was thinking": [
+    "i was doing a lil thinky-think",
+    "so my brain was like"
+  ],
+  "i was confused": [
+    "my brain went kinda sparkly-static",
+    "i was sooo confuzzled"
+  ],
+  "i thought it was": [
+    "i fully thought it was",
+    "my brain was sooo sure it was"
+  ],
+  "i just realized": [
+    "it just clicked in my lil brain",
+    "omg i just figured out"
+  ],
+  "i changed my mind": [
+    "my brain did a lil U-turn",
+    "okayyy, i changed my mind"
+  ],
+  "what happened": [
+    "wait, what even happened",
+    "what just went down"
+  ],
+  "what does that mean": [
+    "what's that supposed to mean bestie",
+    "can ya put that in tiny words"
+  ],
+  "i'll figure it out": [
+    "i'll get there eventuallyyy",
+    "my brain's gonna figure it out"
+  ],
+  "i can do that": [
+    "i can totally do that",
+    "i can do thaaat"
+  ],
+  "i'm almost ready": [
+    "i'm basically readyyy",
+    "i'm like two seconds from ready"
+  ],
+  "i need to get ready": [
+    "i gotta get all cute and ready",
+    "i gotta do my lil getting-ready thing"
+  ],
+  "i need to buy": [
+    "i gotta go shopping for",
+    "i need to grab"
+  ],
+  "how much is it": [
+    "how much sparkle cash is it",
+    "what's it cost though"
+  ],
+  "i'll pay for it": [
+    "i got it, i'll payyy",
+    "i'll cover it bestie"
+  ],
+  "that's too much": [
+    "that's like, way too muchhh",
+    "that's a whole lot bestie"
+  ],
+  "that's really easy": [
+    "that's literally easy-peasy",
+    "omg, that's like baby easy"
+  ],
+  "that's really hard": [
+    "that's sooo much brain work",
+    "that's super mega tricky"
+  ],
+  "this is confusing": [
+    "my brain is buffering over this",
+    "this is giving me brain spaghetti"
+  ],
+  "this is a mess": [
+    "this is a full-on glitter spill",
+    "this whole thing is sooo messy"
+  ],
+  "everything is fine": [
+    "we're all good and sparkly",
+    "everything's fiiine"
+  ],
+  "i'm having fun": [
+    "i'm having sooo much fun",
+    "this is like, super fun for me"
+  ],
+  "you look great": [
+    "you look totally fab",
+    "omg you look sooo good"
+  ],
+  "i like your outfit": [
+    "your outfit is sooo cute",
+    "i looove what you're wearing"
+  ],
+  "look over there": [
+    "lookie over thereee",
+    "ooh, look that way"
+  ],
+  "look at me": [
+    "look over at lil me",
+    "eyes on meee"
+  ],
+  "come with me": [
+    "c'mon, come with meee",
+    "wanna come along with me"
+  ],
+  "give me a second": [
+    "gimme a lil sec",
+    "gimme one brain second"
+  ],
+  "see you tomorrow": [
+    "see ya tomorrowww",
+    "catch ya tomorrow bestie"
+  ],
+  "put it back": [
+    "put it right backkk",
+    "plop it back where it goes"
+  ],
+  "pick it up": [
+    "grab it uppp",
+    "scoop it up real quick"
+  ],
+  "take it easy": [
+    "take it easyyy",
+    "keep it chill bestie"
+  ],
+  "hurry up": [
+    "go a lil fasterrr",
+    "c'mon, faster bestie"
+  ],
+  "really tired": [
+    "sooo ready for a nap",
+    "totally out of sparkle"
+  ],
+  "very small": [
+    "like, teeny-tiny",
+    "super teeny"
+  ],
+  "very big": [
+    "like, biiig big",
+    "mega huge"
+  ],
+  "so cute": [
+    "sooo adorbs",
+    "literally so cute"
+  ],
+  "very nice": [
+    "sooo lovely",
+    "actually super cute"
+  ],
+  "forgotten": [
+    "brain-dropped",
+    "totally forgotten"
+  ],
+  "thinking": [
+    "doing a lil thinky-think",
+    "brain-ing"
+  ],
+  "confusion": [
+    "brain spaghetti",
+    "sparkly static"
+  ],
+  "schedule": [
+    "timey list",
+    "clock plan"
+  ],
+  "appointment": [
+    "calendar thingy",
+    "little scheduled thing"
+  ],
+  "meeting": [
+    "group chitchat",
+    "the meet-up thingy"
+  ],
+  "location": [
+    "the where-thing",
+    "the spot"
+  ],
+  "direction": [
+    "the way to go",
+    "the pointy-arrow way"
+  ],
+  "directions": [
+    "the little go-this-way steps",
+    "the arrow stuff"
+  ],
+  "problem": [
+    "big uh-oh",
+    "oopsie situation"
+  ],
+  "problems": [
+    "big uh-ohs",
+    "oopsie situations"
+  ],
+  "solution": [
+    "fixy idea",
+    "the thing that fixes it"
+  ],
+  "difficult": [
+    "brain-melty",
+    "really really tricky"
+  ],
+  "exhausted": [
+    "out of sparkle batteries",
+    "super nap-needy"
+  ],
+  "surprised": [
+    "all omigosh about it",
+    "like, suuuper surprised"
+  ],
+  "excited": [
+    "all squealy",
+    "sooo hyped"
+  ],
+  "exciting": [
+    "squee-worthy",
+    "super excitinggg"
+  ],
+  "boring": [
+    "boringgg",
+    "sooo snoozy"
+  ],
+  "funny": [
+    "giggly-funny",
+    "sooo funny"
+  ],
+  "fancy": [
+    "fancy-schmancy",
+    "extra glam"
+  ],
+  "glitter": [
+    "sparkle dust",
+    "glitterrr"
+  ],
+  "shopping": [
+    "shop-shop time",
+    "shoppinggg"
+  ],
+  "forgot": [
+    "totally blanked on",
+    "brain-dropped"
+  ],
+  "remembered": [
+    "kept it in my lil brain",
+    "actually remembered"
+  ],
+  "understood": [
+    "got it in my lil brain",
+    "actually got it"
+  ],
+  "noticed": [
+    "totally spotted",
+    "only just noticed"
+  ],
+  "ordered": [
+    "put in a lil order for",
+    "totally ordered"
+  ],
+  "bought": [
+    "went and bought",
+    "got on a lil shopping trip"
+  ],
+  "paid": [
+    "paiddd",
+    "covered the cost"
+  ],
+  "called": [
+    "gave a lil ring to",
+    "called uppp"
+  ],
+  "texted": [
+    "sent a lil text to",
+    "texted real quick"
+  ],
+  "opened": [
+    "popped open",
+    "opened uppp"
+  ],
+  "closed": [
+    "shut uppp",
+    "closed back up"
+  ],
+  "broken": [
+    "all busted",
+    "big-time broken"
+  ],
+  "fixed": [
+    "fixed up all cute",
+    "totally fixed"
+  ],
+  "missing": [
+    "playing hide-and-seek",
+    "totally missing"
+  ],
+  "ready": [
+    "all settt",
+    "all ready and cute"
+  ],
+  "messy": [
+    "glitter-spill messy",
+    "a whole lil mess"
+  ],
+  "quick": [
+    "super quick",
+    "quick-quick"
+  ],
+  "quickly": [
+    "real quick",
+    "super speedily"
+  ],
+  "slowly": [
+    "slooowly",
+    "at snail speed"
+  ],
+  "clearly": [
+    "pretty obviously",
+    "like, really clearly"
+  ],
+  "exactly": [
+    "exactlyyy",
+    "that's literally it"
+  ],
+  "especially": [
+    "espeeeshally",
+    "extra especially"
+  ],
+  "mainly": [
+    "mostly-mostly",
+    "pretty much mostly"
+  ],
+  "basically": [
+    "like, pretty much",
+    "basi-callyyy"
+  ],
+  "literally": [
+    "lit-er-ally",
+    "literallyyy"
+  ]
+};
+  const lookup = { ...words, ...everyday, ...hard, ...corrections, ...conversational, ...amplified, ...valley };
   const pattern = new RegExp("\\b(?:" + Object.keys(lookup).sort((a, b) => b.length - a.length).map(key => key.replace(/\x27/g, "[\x27’]")).join("|") + ")\\b", "gi");
   const protectedSpeech = /^\s*(?:[\/!]|\(\(|\[\[|OOC\b)|\b(?:no|nope|never|stop|pause|safeword|red light|yellow light|refuse|unsafe|boundary|leave me alone|do not|don['’]t|can't|can’t|cannot|won['’]t|wouldn['’]t|not okay)\b/i;
   const transform = line => {
     if (/(?:https?:\/\/|www\.|[\w.+-]+@[\w.-]+\.[a-z]{2,}|[@#][\w-]|\x60|\b[a-z]+n['’]t\b)/i.test(line) || protectedSpeech.test(line) || /^\s*(?:yes|yep|yeah|ok|okay)[.!?]*\s*$/i.test(line)) return line;
     const size = line.trim().split(/\s+/).length;
     const budget = size;
+    if (/^\s*(?:\*|>)|\b(?:uncomfortable|withdraw consent|not interested|hands off|back off|let me go|i said no|i need space|don't touch|emergency)\b/i.test(line)) return line;
+    const quoted = [];
+    const source = line.replace(/"[^"\n]*"|“[^”\n]*”/g, quote => {
+      quoted.push(quote);
+      return "\u0001" + (quoted.length - 1) + "\u0002";
+    });
     let count = 0;
     let corrected = false;
-    let output = line.replace(pattern, match => {
+    let output = source.replace(/\b(i|you|he|she|we|they)\s+said,?(?=\s+\u0001)/gi, (whole, subject) => {
+      count++;
+      const verb = /^(i|he|she)$/i.test(subject) ? "was" : "were";
+      return subject + " " + verb + " like,";
+    }).replace(pattern, match => {
       const key = match.toLowerCase().replace(/’/g, "'");
       if (count >= budget) return match;
       const isCorrection = Object.hasOwn(corrections, key);
@@ -1066,7 +1430,7 @@
     }
     if (Math.random() < 0.04) output = pick(["umm... ", "okie, sooo... ", "ohmigawd, "], "intro") + output;
     if (Math.random() < 0.03) output += pick([" ...brain buffering.", " ...i think?", " ...where was i?"], "outro");
-    return output;
+    return output.replace(/\u0001(\d+)\u0002/g, (_, index) => quoted[Number(index)]);
   };
   mc.loadCustomSpeech();
   mc.removeSpeechRule(id);
