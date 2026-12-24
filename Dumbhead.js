@@ -1382,7 +1382,353 @@
     "literallyyy"
   ]
 };
-  const lookup = { ...words, ...everyday, ...hard, ...corrections, ...conversational, ...amplified, ...valley };
+  const dialogue = {
+  "i left it": [
+    "i left the thingy",
+    "i totally left it"
+  ],
+  "i left my": [
+    "i went and left my lil",
+    "i left myyy"
+  ],
+  "bring it over": [
+    "bring the thingy overrr",
+    "can ya bring it over here"
+  ],
+  "where did it go": [
+    "where'd the thingy gooo",
+    "where did it disappear to"
+  ],
+  "i put it": [
+    "i plopped it",
+    "i totally put the thingy"
+  ],
+  "put it in": [
+    "pop it into",
+    "plop the thingy in"
+  ],
+  "put it on": [
+    "plop it onto",
+    "put the thingy on"
+  ],
+  "i got there": [
+    "i made it thereee",
+    "i finally got there"
+  ],
+  "come over here": [
+    "come over hereee",
+    "c'mere bestie"
+  ],
+  "look for it": [
+    "go hunt for the thingy",
+    "look for it real quick"
+  ],
+  "i am looking for": [
+    "i'm tryna find",
+    "i'm doing a lil hunt for"
+  ],
+  "i have it": [
+    "i got it right hereee",
+    "it's with lil me"
+  ],
+  "you have it": [
+    "ya got it",
+    "youuu have the thingy"
+  ],
+  "can i see it": [
+    "can i have a lookie",
+    "lemme see it real quick"
+  ],
+  "what is it called": [
+    "what's the name thingy",
+    "what do ya call it again"
+  ],
+  "how do i use it": [
+    "how do i make it do the thing",
+    "how do ya work this thingy"
+  ],
+  "what do i do": [
+    "what do i even dooo",
+    "okay, what's my lil job"
+  ],
+  "i'll wait here": [
+    "i'll hang hereee",
+    "i'll stay right here"
+  ],
+  "in a minute": [
+    "in a lil minute",
+    "in a tiny sec"
+  ],
+  "a few minutes": [
+    "a few lil minutes",
+    "a couple minnie-minutes"
+  ],
+  "at the same time": [
+    "at the same exact timeee",
+    "both at once, somehow"
+  ],
+  "the other one": [
+    "the other lil one",
+    "the other thingy"
+  ],
+  "that one over there": [
+    "thaaat one over thereee",
+    "the lil one over there"
+  ],
+  "the thing next to": [
+    "the thingy beside",
+    "the lil thing next to"
+  ],
+  "i'm ready to go": [
+    "i'm all readyyy to go",
+    "i'm ready to head outtt"
+  ],
+  "i have to go": [
+    "i gotta gooo",
+    "i hafta head out"
+  ],
+  "i'll come back": [
+    "i'll be backkk",
+    "i'm gonna come back in a lil bit"
+  ],
+  "can you wait": [
+    "can ya hang on a lil sec",
+    "could ya wait a tiny bit"
+  ],
+  "give it back": [
+    "gimme it backkk",
+    "can ya hand it back"
+  ],
+  "can i try": [
+    "can i have a lil go",
+    "lemme tryyy"
+  ],
+  "i want the other one": [
+    "i want the other lil one",
+    "i totally want the other one"
+  ],
+  "it looks like": [
+    "it kinda looks like",
+    "it's giving"
+  ],
+  "i heard that": [
+    "i heard thaaat",
+    "my lil ears heard that"
+  ],
+  "that makes sense": [
+    "okayyy, my brain gets it",
+    "that totally makes sense"
+  ],
+  "i see what you mean": [
+    "okay, i get the thing you're saying",
+    "ooh, i totally get it now"
+  ],
+  "i got confused": [
+    "my brain went kinda fuzzy",
+    "i got all confuzzled"
+  ],
+  "i lost track": [
+    "my train of thought wandered off",
+    "i kinda lost where i was"
+  ],
+  "i mixed them up": [
+    "i did a lil switcheroo by accident",
+    "my brain swapped 'em around"
+  ],
+  "i made a mistake": [
+    "i did a lil oopsie",
+    "i totally got that mixed up"
+  ],
+  "i got distracted": [
+    "my brain went ooh, shiny",
+    "i got a lil distracted"
+  ],
+  "i forgot again": [
+    "it fell outta my head againnn",
+    "my brain dropped it again"
+  ],
+  "i remember now": [
+    "ooh, my brain found it",
+    "okayyy, i remember now"
+  ],
+  "that's my favorite": [
+    "that's my absolute fave",
+    "omg that's my favorite favorite"
+  ],
+  "i love that": [
+    "i looove thaaat",
+    "okayyy i'm obsessed with that"
+  ],
+  "that's good": [
+    "that's super cute",
+    "that's actually so good"
+  ],
+  "that's funny": [
+    "that made me giggly",
+    "omg that's funnyyy"
+  ],
+  "sounds good": [
+    "sounds gooddd",
+    "okie, that works"
+  ],
+  "looks good": [
+    "looks sooo cute",
+    "that looks super good"
+  ],
+  "feels weird": [
+    "feels sooo weird",
+    "that feels all wonky"
+  ],
+  "all set": [
+    "all settt",
+    "ready-ready"
+  ],
+  "almost there": [
+    "almost thereee",
+    "super close now"
+  ],
+  "around the corner": [
+    "just around the lil corner",
+    "round the corner thereee"
+  ],
+  "down the hall": [
+    "down the hallway thingy",
+    "a lil way down the hall"
+  ],
+  "next to": [
+    "besideee",
+    "right next to"
+  ],
+  "on top of": [
+    "right on toppp of",
+    "on the top bit of"
+  ],
+  "underneath": [
+    "under the bottom bit of",
+    "right underneathhh"
+  ],
+  "in front of": [
+    "right in front of",
+    "in front-front of"
+  ],
+  "behind": [
+    "right behinddd",
+    "round the back of"
+  ],
+  "cupboard": [
+    "the lil cabinet thingy",
+    "the shelf with a door"
+  ],
+  "drawer": [
+    "slidey drawer thing",
+    "lil pull-out box"
+  ],
+  "shelf": [
+    "the lil ledge",
+    "shelfie"
+  ],
+  "pocket": [
+    "pocketie",
+    "lil stuff pocket"
+  ],
+  "couch": [
+    "squishy couch",
+    "sitty sofa"
+  ],
+  "stairs": [
+    "steppy stairs",
+    "all those steps"
+  ],
+  "lamp": [
+    "glowy lamp",
+    "lil light thing"
+  ],
+  "jacket": [
+    "cozy top thingy",
+    "lil jacket"
+  ],
+  "socks": [
+    "foot cozies",
+    "sock-socks"
+  ],
+  "charger": [
+    "phone juice cable",
+    "lil charge thingy"
+  ],
+  "remote": [
+    "clicky remote",
+    "button thingy"
+  ],
+  "headphones": [
+    "ear speakers",
+    "lil ear thingies"
+  ],
+  "laptop": [
+    "flippy computer",
+    "lil laptop"
+  ],
+  "calendar": [
+    "day planner thingy",
+    "date list"
+  ],
+  "map": [
+    "where-to-go picture",
+    "little direction map"
+  ],
+  "receipt": [
+    "shopping paper thingy",
+    "the lil receipt"
+  ],
+  "change": [
+    "lil change",
+    "the changeee"
+  ],
+  "carry": [
+    "carryyy",
+    "bring along"
+  ],
+  "hide": [
+    "tuck away",
+    "hidey-hide"
+  ],
+  "search": [
+    "hunt around",
+    "lookie for"
+  ],
+  "choose": [
+    "pick the one",
+    "chooseee"
+  ],
+  "almost": [
+    "almosttt",
+    "prettty close to"
+  ],
+  "lovely": [
+    "super lovelyyy",
+    "sooo sweet"
+  ],
+  "bright": [
+    "super brighttt",
+    "all glowy"
+  ],
+  "dark": [
+    "all darky",
+    "super dark"
+  ],
+  "quietly": [
+    "all quiet-like",
+    "super quietlyyy"
+  ],
+  "careful": [
+    "careful-careful",
+    "super careful"
+  ],
+  "carefully": [
+    "all careful-like",
+    "reallyyy carefully"
+  ]
+};
+  const lookup = { ...words, ...everyday, ...hard, ...corrections, ...conversational, ...amplified, ...valley, ...dialogue };
   const pattern = new RegExp("\\b(?:" + Object.keys(lookup).sort((a, b) => b.length - a.length).map(key => key.replace(/\x27/g, "[\x27’]")).join("|") + ")\\b", "gi");
   const protectedSpeech = /^\s*(?:[\/!]|\(\(|\[\[|OOC\b)|\b(?:no|nope|never|stop|pause|safeword|red light|yellow light|refuse|unsafe|boundary|leave me alone|do not|don['’]t|can't|can’t|cannot|won['’]t|wouldn['’]t|not okay)\b/i;
   const transform = line => {
@@ -1397,7 +1743,17 @@
     });
     let count = 0;
     let corrected = false;
-    let output = source.replace(/\b(i|you|he|she|we|they)\s+said,?(?=\s+\u0001)/gi, (whole, subject) => {
+    let shaped = false;
+    let output = source.replace(/^was that (a )?(joke|date|party|test) or just (?:a )?\2[?]$/i, (_, article, noun) => {
+      shaped = true;
+      return "Was that " + (article || "") + noun + "-" + noun + "?";
+    }).replace(/^i left (my (?:bag|phone|coat|wallet)) (in|on|at) (the (?:car|room|table|shop))[.!]?$/i, (_, object, where, place) => {
+      shaped = true;
+      return object + "? I left it " + where + " " + place + ".";
+    }).replace(/\babout (?=\d+(?:[.,]\d+)?\s+(?:seconds?|minutes?|hours?|days?|dollars?|euros?|pounds?)\b)/i, () => {
+      count++;
+      return "like, ";
+    }).replace(/\b(i|you|he|she|we|they)\s+said,?(?=\s+\u0001)/gi, (whole, subject) => {
       count++;
       const verb = /^(i|he|she)$/i.test(subject) ? "was" : "were";
       return subject + " " + verb + " like,";
@@ -1423,13 +1779,14 @@
         word.replace(/([aeiou])(?!.*[aeiou])/i, "$1$1$1")
       );
     }
-    if (size >= 15 && !corrected && Math.random() < 0.28) {
+    if (size >= 12 && !shaped && !corrected && Math.random() < 0.24) {
       output = output.replace(/,\s+(?=(?:and|but|so)\b)/i, () =>
         pick([", uh— my brain skipped a beat, ", ", hang on— train of thought, ", ", brain loading... okay, "], "detour")
       );
     }
-    if (Math.random() < 0.04) output = pick(["umm... ", "okie, sooo... ", "ohmigawd, "], "intro") + output;
-    if (Math.random() < 0.03) output += pick([" ...brain buffering.", " ...i think?", " ...where was i?"], "outro");
+    if (!shaped && Math.random() < 0.035) output = pick(["umm... ", "okie, sooo... ", "ohmigawd, "], "intro") + output;
+    if (!shaped && Math.random() < 0.025) output += pick([" ...brain buffering.", " ...i think?", " ...where was i?"], "outro");
+    output = output.replace(/\bi(?=\s|['’])/g, "I").replace(/^[a-z]/, c => c.toUpperCase());
     return output.replace(/\u0001(\d+)\u0002/g, (_, index) => quoted[Number(index)]);
   };
   mc.loadCustomSpeech();
