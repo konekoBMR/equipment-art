@@ -1890,7 +1890,265 @@
     "extra sparkly"
   ]
 };
-  const lookup = { ...words, ...everyday, ...hard, ...corrections, ...conversational, ...amplified, ...valley, ...dialogue, ...playful };
+  const airhead = {
+  "hey hello": [
+    "Hiii, babe!",
+    "Ohmigosh, hiii!"
+  ],
+  "how are you": [
+    "how're ya doin', cutie",
+    "how's your lil day goin'"
+  ],
+  "by any chance": [
+    "okayyy, lil question",
+    "wait, question for ya:"
+  ],
+  "have you seen": [
+    "have ya seen",
+    "did ya happen to see"
+  ],
+  "i am trying to find one": [
+    "I'm tryna find one with, like, my one working brain cell",
+    "I'm on a lil bookie hunt and my brain is just along for the ride"
+  ],
+  "but no luck": [
+    "and my brain found, like, absolutely zilch",
+    "and sooo far I've found a whole lotta nothing"
+  ],
+  "a book about magic and curses": [
+    "a magic bookie with all the spooky curse-y stuff",
+    "one of those spelly books with the scary little words"
+  ],
+  "i think": [
+    "my lil brain is telling me",
+    "I'm gonna guess with my one thought"
+  ],
+  "i have no idea": [
+    "my brain is just, like, sparkles right now",
+    "I got, like, zero thoughts on that"
+  ],
+  "i know": [
+    "I totally know that one",
+    "ooh, my brain knows this"
+  ],
+  "i understand": [
+    "ooh, it clicked in my lil head",
+    "okayyy, my brain finally got it"
+  ],
+  "i forgot": [
+    "it fell right outta my lil head",
+    "my brain dropped it like an earring"
+  ],
+  "i remember": [
+    "ooh, it's still in my lil brain",
+    "ohhh right, my brain kept that one"
+  ],
+  "i got lost": [
+    "I got all turned around and just kept walkin'",
+    "my feet had a plan and my brain was, like, absent"
+  ],
+  "i don't know": [
+    "I have, like, zero clue",
+    "my brain's giving blank"
+  ],
+  "what do you mean": [
+    "what does that meannn, babe",
+    "can ya say that in, like, tiny words"
+  ],
+  "can you explain": [
+    "can ya put into teeny words",
+    "can ya explain to lil me"
+  ],
+  "that makes sense": [
+    "omg the dots connected in my lil brain",
+    "okayyy, that actually went into my head"
+  ],
+  "that was easy": [
+    "that was, like, baby easy",
+    "omg I did that and everything"
+  ],
+  "i did it": [
+    "omg I did it, look at meee",
+    "I did it with, like, my own two hands"
+  ],
+  "i need to": [
+    "I sooo gotta",
+    "okayyy, I gotta"
+  ],
+  "i want to": [
+    "I totally wanna",
+    "I sooo wanna"
+  ],
+  "i am going to": [
+    "I'm, like, gonna",
+    "I'm sooo gonna"
+  ],
+  "let's go": [
+    "c'mon, let's gooo",
+    "okayyy, off we go"
+  ],
+  "come here": [
+    "c'mere, cutie",
+    "come over hereee"
+  ],
+  "look at this": [
+    "omg lookie at this",
+    "okay, eyes on this lil thing"
+  ],
+  "give me a second": [
+    "gimme a sec, my thought's loading",
+    "hold onnn, I nearly have a thought"
+  ],
+  "i'm looking for": [
+    "I'm tryna find",
+    "I'm doin' a lil lookie-look for"
+  ],
+  "i'll be right back": [
+    "brb, my lil feet are on it",
+    "I'll be right backkk, promise"
+  ],
+  "are you sure": [
+    "are ya, like, suuure sure",
+    "are ya totally sure about that"
+  ],
+  "hello": [
+    "hiii",
+    "ohmigosh hiiii"
+  ],
+  "hey": [
+    "heyyy babes",
+    "oh hiii"
+  ],
+  "okay": [
+    "okieee",
+    "okayyy"
+  ],
+  "please": [
+    "pretty pleeease",
+    "pleeease, babe"
+  ],
+  "thanks": [
+    "thankies, babe",
+    "omg, thank youuu"
+  ],
+  "because": [
+    "cuz, like,",
+    "cuz"
+  ],
+  "probably": [
+    "prollyyy",
+    "like, probs"
+  ],
+  "really": [
+    "sooo",
+    "reeeally"
+  ],
+  "very": [
+    "super-duper",
+    "like, sooo"
+  ],
+  "confusing": [
+    "making my brain go all fizzy",
+    "a total brain tangle"
+  ],
+  "complicated": [
+    "all compli-whatever... super tricky",
+    "giving me, like, a full brain knot"
+  ],
+  "problem": [
+    "uh-oh thingy",
+    "lil disaster"
+  ],
+  "plan": [
+    "plan-plan",
+    "lil brain plan"
+  ],
+  "idea": [
+    "lil thought bubble",
+    "tiny brain sparkle"
+  ],
+  "strategy": [
+    "strat... stratee... okay, the plan",
+    "big fancy plan thingy"
+  ],
+  "instructions": [
+    "instructio— okay, the tiny steps",
+    "little do-this-do-that words"
+  ],
+  "book": [
+    "word brick",
+    "bookie"
+  ],
+  "phone": [
+    "beepy lil phone",
+    "talky rectangle"
+  ],
+  "keys": [
+    "jingly door thingies",
+    "my lil clinky-clanks"
+  ],
+  "bag": [
+    "little baggie",
+    "stuff purse"
+  ],
+  "magic": [
+    "sparkly spell stuff",
+    "magic-y stuff"
+  ],
+  "wand": [
+    "sparkle stick",
+    "magic pointy thing"
+  ],
+  "potion": [
+    "magic sippy",
+    "spell juice"
+  ],
+  "weird": [
+    "sooo weirdies",
+    "all wonky and stuff"
+  ],
+  "nice": [
+    "sooo cute",
+    "actually adorable"
+  ],
+  "tired": [
+    "all outta brain battery",
+    "snoozy-snoozy"
+  ],
+  "look": [
+    "lookie",
+    "take a teeny peek"
+  ],
+  "tell": [
+    "spillll",
+    "tell lil me"
+  ],
+  "think": [
+    "do a lil thinky-think",
+    "brain-guess"
+  ],
+  "remember": [
+    "keep it in my lil head",
+    "brain-save"
+  ],
+  "understand": [
+    "get it in my lil brain",
+    "follow the lil thought"
+  ],
+  "found": [
+    "founddd",
+    "actually managed to find"
+  ],
+  "finished": [
+    "got all doneee with",
+    "finished, like, all of"
+  ],
+  "wait": [
+    "hold uppp",
+    "hang onnn"
+  ]
+};
+  const lookup = { ...words, ...everyday, ...hard, ...corrections, ...conversational, ...amplified, ...valley, ...dialogue, ...playful, ...airhead };
   const pattern = new RegExp("\\b(?:" + Object.keys(lookup).sort((a, b) => b.length - a.length).map(key => key.replace(/\x27/g, "[\x27’]")).join("|") + ")\\b", "gi");
   const protectedSpeech = /^\s*(?:[\/!]|\(\(|\[\[|OOC\b)|\b(?:no|nope|never|stop|pause|safeword|red light|yellow light|refuse|unsafe|boundary|leave me alone|do not|don['’]t|can't|can’t|cannot|won['’]t|wouldn['’]t|not okay)\b/i;
   const transform = line => {
@@ -1923,7 +2181,7 @@
       const key = match.toLowerCase().replace(/’/g, "'");
       if (count >= budget) return match;
       const isCorrection = Object.hasOwn(corrections, key);
-      if (isCorrection && corrected && !Object.hasOwn(amplified, key)) return match;
+      if (isCorrection && corrected && !Object.hasOwn(amplified, key) && !Object.hasOwn(airhead, key)) return match;
       count++;
       if (isCorrection) corrected = true;
       const replacement = pick(lookup[key], key);
@@ -1946,7 +2204,10 @@
         pick([", uh— my brain skipped a beat, ", ", hang on— train of thought, ", ", brain loading... okay, "], "detour")
       );
     }
-    if (!shaped && Math.random() < 0.035) output = pick(["umm... ", "okie, sooo... ", "ohmigawd, "], "intro") + output;
+    if (!shaped && output === line && /[a-z]/i.test(line) && !quoted.length) {
+      output = pick(["Okayyy, so, ", "Like, ", "Ooh, okay, ", "Wait, okayyy, "], "plain-line") + output;
+    }
+    if (!shaped && count && Math.random() < 0.035) output = pick(["umm... ", "okie, sooo... ", "ohmigawd, "], "intro") + output;
     if (!shaped && Math.random() < 0.025) output += pick([" ...brain buffering.", " ...i think?", " ...where was i?"], "outro");
     output = output.replace(/\bi(?=\s|['’])/g, "I").replace(/^[a-z]/, c => c.toUpperCase());
     output = output.replace(/[ \t]+([,.!?])/g, "$1");
