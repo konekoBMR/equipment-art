@@ -1728,11 +1728,173 @@
     "reallyyy carefully"
   ]
 };
-  const lookup = { ...words, ...everyday, ...hard, ...corrections, ...conversational, ...amplified, ...valley, ...dialogue };
+  const playful = {
+  "hey hello": [
+    "hiii bestie,",
+    "oh heyyy,"
+  ],
+  "how are you": [
+    "how ya doin'",
+    "how are yaaa"
+  ],
+  "by any chance": [
+    "like, any chance",
+    "okay, random question:"
+  ],
+  "a book about magic and curses": [
+    "a spellbook with all the spooky curse stuff",
+    "one of those magic books with the spooky curse bits"
+  ],
+  "i am trying to find one": [
+    "i'm on a lil hunt for one",
+    "i'm tryna find one with my two lil eyeballs"
+  ],
+  "but no luck": [
+    "and sooo far, zero luck",
+    "but my lil hunt is coming up empty"
+  ],
+  "no luck": [
+    "zero luck",
+    "still coming up empty"
+  ],
+  "i have no idea": [
+    "my brain is giving blank",
+    "absolute zero thoughts on that"
+  ],
+  "magic": [
+    "magic-y stuff",
+    "sparkly spell stuff"
+  ],
+  "curse": [
+    "spooky spell",
+    "curse thingy"
+  ],
+  "curses": [
+    "spooky spellies",
+    "all the curse stuff"
+  ],
+  "spell": [
+    "spelly thing",
+    "little magic trick"
+  ],
+  "spells": [
+    "spelly things",
+    "magic tricks"
+  ],
+  "spellbook": [
+    "magic word brick",
+    "spell bookie"
+  ],
+  "potion": [
+    "magic sippy",
+    "potion thingy"
+  ],
+  "potions": [
+    "magic sippies",
+    "spell juice bottles"
+  ],
+  "wand": [
+    "spell stick",
+    "sparkly magic stick"
+  ],
+  "ritual": [
+    "the whole magic routine",
+    "the fancy spell steps"
+  ],
+  "enchantment": [
+    "fancy magic on it",
+    "sparkly spell work"
+  ],
+  "library": [
+    "bookie room",
+    "room full of word bricks"
+  ],
+  "ingredients": [
+    "bits that go in it",
+    "the mixing stuff"
+  ],
+  "i'll check": [
+    "lemme go lookie",
+    "i'll do a lil check-check"
+  ],
+  "i got lost": [
+    "i did a whole wrong-way adventure",
+    "my feet went one way and my brain went another"
+  ],
+  "i found the way": [
+    "my lil brain found the way",
+    "ooh, i figured out where to go"
+  ],
+  "that was close": [
+    "that was a lil too close for my lip gloss",
+    "wow, that was close-close"
+  ],
+  "i'm looking at": [
+    "i'm having a lil lookie at",
+    "i'm staring right at"
+  ],
+  "what do you think": [
+    "what's your lil brain saying",
+    "okay, what's your take bestie"
+  ],
+  "can you show me": [
+    "can ya show me with your actual finger",
+    "could ya point me to"
+  ],
+  "let's try again": [
+    "round two, my brain gets another turn",
+    "let's do it againnn"
+  ],
+  "that explains it": [
+    "ohhh, it clicked in my lil brain",
+    "okay, that makes sense now"
+  ],
+  "i was wrong": [
+    "my lil brain took a wrong turn",
+    "oopsie, i got that mixed up"
+  ],
+  "pencil": [
+    "scribbly stick",
+    "lil pencil thing"
+  ],
+  "desk": [
+    "worky table",
+    "lil deskie"
+  ],
+  "notes": [
+    "brain reminder things",
+    "lil note-notes"
+  ],
+  "reading": [
+    "lookin' at all the words",
+    "readin'"
+  ],
+  "writing": [
+    "puttin' words down",
+    "scribbly writing"
+  ],
+  "boots": [
+    "stompy shoes",
+    "booties"
+  ],
+  "hungry": [
+    "snack-o'clock hungry",
+    "tummy-talkin' hungry"
+  ],
+  "tired": [
+    "running on one sleepy brain cell",
+    "snoozy-snoozy"
+  ],
+  "shiny": [
+    "ooh-shiny",
+    "extra sparkly"
+  ]
+};
+  const lookup = { ...words, ...everyday, ...hard, ...corrections, ...conversational, ...amplified, ...valley, ...dialogue, ...playful };
   const pattern = new RegExp("\\b(?:" + Object.keys(lookup).sort((a, b) => b.length - a.length).map(key => key.replace(/\x27/g, "[\x27’]")).join("|") + ")\\b", "gi");
   const protectedSpeech = /^\s*(?:[\/!]|\(\(|\[\[|OOC\b)|\b(?:no|nope|never|stop|pause|safeword|red light|yellow light|refuse|unsafe|boundary|leave me alone|do not|don['’]t|can't|can’t|cannot|won['’]t|wouldn['’]t|not okay)\b/i;
   const transform = line => {
-    if (/(?:https?:\/\/|www\.|[\w.+-]+@[\w.-]+\.[a-z]{2,}|[@#][\w-]|\x60|\b[a-z]+n['’]t\b)/i.test(line) || protectedSpeech.test(line) || /^\s*(?:yes|yep|yeah|ok|okay)[.!?]*\s*$/i.test(line)) return line;
+    if (/(?:https?:\/\/|www\.|[\w.+-]+@[\w.-]+\.[a-z]{2,}|[@#][\w-]|\x60|\b[a-z]+n['’]t\b)/i.test(line) || protectedSpeech.test(line.replace(/\b(?:no luck|(?:i have|i've got|i had) no idea)\b/gi, "")) || /^\s*(?:yes|yep|yeah|ok|okay)[.!?]*\s*$/i.test(line)) return line;
     const size = line.trim().split(/\s+/).length;
     const budget = size;
     if (/^\s*(?:\*|>)|\b(?:uncomfortable|withdraw consent|not interested|hands off|back off|let me go|i said no|i need space|don't touch|emergency)\b/i.test(line)) return line;
@@ -1787,6 +1949,7 @@
     if (!shaped && Math.random() < 0.035) output = pick(["umm... ", "okie, sooo... ", "ohmigawd, "], "intro") + output;
     if (!shaped && Math.random() < 0.025) output += pick([" ...brain buffering.", " ...i think?", " ...where was i?"], "outro");
     output = output.replace(/\bi(?=\s|['’])/g, "I").replace(/^[a-z]/, c => c.toUpperCase());
+    output = output.replace(/[ \t]+([,.!?])/g, "$1");
     return output.replace(/\u0001(\d+)\u0002/g, (_, index) => quoted[Number(index)]);
   };
   mc.loadCustomSpeech();
